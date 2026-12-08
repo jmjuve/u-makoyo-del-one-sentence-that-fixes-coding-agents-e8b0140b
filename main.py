@@ -42,6 +42,12 @@ def validate(text: str) -> None:
         raise ValueError("entry must be at most 200 UTF-8 bytes")
     if "\n" in text.strip():
         raise ValueError("entry must be a single line")
+    # Exactly one sentence: no sentence-ending punctuation may appear
+    # anywhere except the final character (same guard as build_entry,
+    # enforced here too so validate() is complete on its own).
+    body = text.strip()
+    if any(p in body[:-1] for p in (". ", "! ", "? ")):
+        raise ValueError("entry must be exactly one sentence")
     if not text.strip().endswith("."):
         raise ValueError("entry must be one complete sentence")
     if "documentation" not in text:
