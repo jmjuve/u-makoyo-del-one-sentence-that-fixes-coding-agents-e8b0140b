@@ -1,0 +1,1 @@
+Before calling any library function, check it against the installed version's documentation; if you cannot confirm it exists, say so and stop instead of inventing it.
